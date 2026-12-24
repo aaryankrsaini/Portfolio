@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   keywords: [
     "Aaryan Kumar Saini",
     "Aaryan Saini",
-    "Aaryan-Saini",
+    "aaryankrsaini",
     "QA Engineer",
     "Quality Assurance Engineer",
     "Software Tester",
