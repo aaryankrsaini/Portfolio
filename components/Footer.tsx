@@ -50,7 +50,7 @@ export default function Footer() {
               </a>
               <a
                 className="footer__icon"
-                href="https://github.com/AaryanSaini"
+                href="https://github.com/Aaryan-Saini"
                 target="_blank"
                 rel="noopener"
                 aria-label="GitHub"

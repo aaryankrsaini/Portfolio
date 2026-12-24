@@ -42,10 +42,8 @@ export const personSchema = {
   },
   email: "mailto:aaryankrsaini24@gmail.com",
   telephone: "+91-96255-11881",
-  /* every profile that is Aaryan's: the site links github.com/AaryanSaini;
-     github.com/Aaryan-Saini hosts this portfolio's own repository */
+  /* every profile that is Aaryan's */
   sameAs: [
-    "https://github.com/AaryanSaini",
     "https://github.com/Aaryan-Saini",
     "https://www.linkedin.com/in/Aaryan-Saini",
   ],
