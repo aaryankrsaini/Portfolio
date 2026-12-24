@@ -16,7 +16,7 @@ export const SITE_TITLE = "Aaryan Kumar Saini — QA Engineer & Developer";
    the previous 175-char version lost its closing line in results. Front-loaded
    with name + role, then the tool names people actually search for. */
 export const SITE_DESCRIPTION =
-  "Aaryan Kumar Saini — QA Engineer & Developer. Manual and automated testing with Playwright, Selenium, Cypress and k6. Portfolio, projects and résumé.";
+  "Aaryan Kumar Saini (GitHub: Aaryan-Saini), QA Engineer & Developer. Testing with Playwright, Selenium, Cypress and k6. Portfolio, projects and résumé.";
 
 /* schema.org Person — lets search engines tie this site to Aaryan as an
    entity rather than treating it as an anonymous page. Every field below is
@@ -25,7 +25,7 @@ export const personSchema = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: SITE_NAME,
-  alternateName: "Aaryan Saini",
+  alternateName: ["Aaryan Saini", "Aaryan-Saini"],
   givenName: "Aaryan",
   additionalName: "Kumar",
   familyName: "Saini",
@@ -95,7 +95,7 @@ export const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  alternateName: ["Aaryan Saini", "Aaryan Saini Portfolio"],
+  alternateName: ["Aaryan Saini", "Aaryan-Saini", "Aaryan Saini Portfolio"],
   description: SITE_DESCRIPTION,
   inLanguage: "en",
   publisher: { "@id": personSchema["@id"] },
