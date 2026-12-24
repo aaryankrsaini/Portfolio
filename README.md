@@ -1,44 +1,37 @@
-# Aaryan Kumar Saini — Portfolio (Next.js)
+# Aaryan Kumar Saini, portfolio
 
-The portfolio of Aaryan Kumar Saini (QA Engineer & Developer), rebuilt from a
-static HTML/CSS/JS site into a **Next.js 15 (App Router) + TypeScript** project.
+[![The opening of the site: Aaryan leaning on the letters of his own name](public/og.jpg)](https://aaryankrsaini.vercel.app)
 
-The original cinematic design is preserved 1:1 — GSAP + ScrollTrigger scroll
-choreography, Lenis smooth scrolling, the WebGL contact-smoke shader, the canvas
-glow cursor, the preloader, and the pinned horizontal projects gallery.
+**[aaryankrsaini.vercel.app](https://aaryankrsaini.vercel.app)**
 
-## How it's structured
+I am a junior quality engineer in Jaipur. I test web and mobile apps, and build tools that make testing easier. This is the code of my portfolio.
 
-- `app/layout.tsx` — html/body shell, SEO metadata, self-hosted Google fonts
-  (Cormorant Garamond / Space Grotesk / Space Mono) exposed as CSS variables.
-- `app/page.tsx` — server-rendered page composing the section components.
-- `app/globals.css` — the full original stylesheet (plus the small Lenis stylesheet).
-- `components/` — one component per section (Hero, About, Skills, …) + chrome.
-- `components/SiteEffects.tsx` — a `'use client'` island that runs the animations.
-- `lib/siteEffects.js` — the ported `main.js`: all the imperative GSAP / Lenis /
-  WebGL / cursor behaviour, now using the npm `gsap` + `lenis` packages.
-- `public/` — videos, `forest.jpg`, and `resume.docx`.
+## What is in it
 
-## Develop
+- **An opening that fits every screen.** The letters of my name are sized so that their top edge meets my hand in the photo, from a small phone to a large monitor.
+- **Real projects, one per screen,** with real screenshots as tabs in one browser window.
+- **A live demo of my locator picker.** Press "Try it on this page", point at anything, and get the most reliable Playwright locator for it.
+- **Smooth scrolling.** Nothing is tied to the scroll position; things play once, when they come into view.
+- **It works for everyone:** by keyboard, with a screen reader, with reduced motion, and without JavaScript.
+
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev     # http://localhost:3000
+npm test        # 21 tests: the facts, the links, the pictures and the locator engine
+npm run build   # static files in out/
 ```
 
-## Build a static site
+All the text is in [`lib/content.ts`](lib/content.ts).
 
-```bash
-npm run build    # outputs a fully static site to ./out
-```
+## Built with
 
-`./out` is plain static files — deploy it to GitHub Pages, Netlify, Vercel, or
-any static host (same model as the original site).
+Next.js, React and TypeScript, plain CSS, no animation library.
 
-### Deploying to GitHub Pages
+## Fonts
 
-- **User/Org site** (`username.github.io`): deploy `out/` as-is.
-- **Project site** (`username.github.io/<repo>`): set `basePath` and
-  `assetPrefix` to `/<repo>` in `next.config.mjs` (commented placeholders are
-  already there), then rebuild.
+- **Melodrama** by the Indian Type Foundry, under the [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl). The build downloads the original file from Fontshare.
+- **Saini Sans**, a modified version of a typeface by GitHub and Degarism, under the [SIL Open Font License](app/fonts/OFL.txt).
 
+My previous portfolio is in the [`old-portfolio`](../../tree/old-portfolio) branch.
