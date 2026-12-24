@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 import { SITE_URL, degree, me, results } from "@/lib/content";
 import "./globals.css";
 
-// one family for everything, from the name on the wall to the smallest line; see fonts/OFL.txt
+// for everything that is read small; the large letters are Melodrama, see globals.css. Licence: fonts/OFL.txt
 const text = localFont({ src: "./fonts/saini-sans.woff2", weight: "400 800", variable: "--f-text", display: "swap" });
 // only seen in pick mode, so the first screen does not wait for it
 const code = JetBrains_Mono({ subsets: ["latin"], weight: "500", variable: "--f-code", display: "swap", preload: false });
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${text.variable} ${code.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/melodrama.woff2" as="font" type="font/woff2" crossOrigin="" media="(min-width: 1000px) and (min-aspect-ratio: 1/1)" />
+        <link rel="preload" href="/fonts/melodrama.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
