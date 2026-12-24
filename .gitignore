@@ -1,10 +1,14 @@
-# dependencies and build output
 node_modules/
 .next/
 out/
-tsconfig.tsbuildinfo
-*.log
+*.tsbuildinfo
+.vercel
+.env*
+.playwright-mcp/
+# not ours to pass on, see scripts/fonts.mjs
+public/fonts/*.woff2
+# working notes
+docs/
 
-# local secrets / Vercel link state
 .vercel
 .env*

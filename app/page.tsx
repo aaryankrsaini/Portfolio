@@ -1,46 +1,32 @@
-import Preloader from "@/components/Preloader";
-import CursorLayer from "@/components/CursorLayer";
-import Chrome from "@/components/Chrome";
-import OverlayNav from "@/components/OverlayNav";
-import Hero from "@/components/sections/Hero";
-import FeaturedProjects from "@/components/sections/FeaturedProjects";
-import WorksMarquee from "@/components/sections/WorksMarquee";
-import ExperienceEditorial from "@/components/sections/ExperienceEditorial";
-import HonoursEditorial from "@/components/sections/HonoursEditorial";
-import ResumeEditorial from "@/components/sections/ResumeEditorial";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
-import SiteEffects from "@/components/SiteEffects";
+import Hero from "@/components/Hero";
+import Nav from "@/components/Nav";
+import Page from "@/components/Page";
+import Picker from "@/components/Picker";
+import Skills from "@/components/Skills";
+import Work from "@/components/Work";
 
 export default function Home() {
   return (
     <>
-      <a href="#page" className="skip-link">
-        Skip to main content
+      <a className="skip" href="#work">
+        Skip to my projects
       </a>
-
-      <Preloader />
-      <CursorLayer />
-      <Chrome />
-      <OverlayNav />
-
-      <main id="page">
-        {/* horizon hero — act one the name, act two the "How I earn trust"
-            credo (formerly the About section below it); FeaturedProjects’
-            torn-paper strip rolls in over its final hold */}
+      <main id="top">
         <Hero />
-
-        {/* editorial "Field Notes" sections */}
-        <FeaturedProjects />
-        <WorksMarquee />
-        <ExperienceEditorial />
-        <HonoursEditorial />
-        <ResumeEditorial />
+        <div className="hero-end" />
+        <Work />
+        <Experience />
+        <Skills />
+        {/* links to #contact come here: the footer itself lies under the page, so
+            the browser takes it to be on screen already and would not move */}
+        <div className="page-end" id="contact" />
       </main>
-
-      {/* original fixed-reveal footer (WavesShader + giant AARYAN) */}
       <Footer />
-
-      <SiteEffects />
+      <Nav />
+      <Picker />
+      <Page />
     </>
   );
 }

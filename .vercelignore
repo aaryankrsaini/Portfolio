@@ -1,9 +1,7 @@
-# local build artefacts and non-site files — Vercel builds from source
+docs
+tests
 out
 .next
-scripts
-tsconfig.tsbuildinfo
-.claude
-# local secrets / link state written by `vercel link` — never upload
 .env*
-.vercel
+.playwright-mcp
+
