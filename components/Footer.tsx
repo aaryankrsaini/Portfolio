@@ -34,6 +34,12 @@ export default function Footer() {
             </a>
           </div>
           <div>
+            <span className="footer__label">GitHub</span>
+            <a className="footer__mail" href="https://github.com/Aaryan-Saini" target="_blank" rel="me noopener" data-cursor="link">
+              Aaryan-Saini
+            </a>
+          </div>
+          <div>
             <span className="footer__label">Social</span>
             <div className="footer__icons">
               <a
