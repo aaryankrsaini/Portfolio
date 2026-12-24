@@ -64,7 +64,7 @@ const PROJECTS: Project[] = [
     image: asset("/projects/locator-picker.webp"),
     alt: "The Locator Picker extension open over a web page, listing captured Playwright locators",
     /* the profile until the extension has its own public page */
-    link: { href: "https://github.com/Aaryan-Saini", label: "View on GitHub" },
+    link: { href: "https://github.com/aaryankrsaini", label: "View on GitHub" },
   },
   {
     year: "2026",
@@ -74,7 +74,7 @@ const PROJECTS: Project[] = [
     image: asset("/projects/compartment.webp"),
     alt: "The Compartment extension's container switcher, listing Personal, Work, Banking and other containers",
     /* the profile until the extension has its own public page */
-    link: { href: "https://github.com/Aaryan-Saini", label: "View on GitHub" },
+    link: { href: "https://github.com/aaryankrsaini", label: "View on GitHub" },
   },
 ];
 

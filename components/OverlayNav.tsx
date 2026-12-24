@@ -182,7 +182,7 @@ export default function OverlayNav() {
                 external
               />
               <IconLink
-                href="https://github.com/Aaryan-Saini"
+                href="https://github.com/aaryankrsaini"
                 label="GitHub"
                 path={ICON_PATHS.github}
                 external
