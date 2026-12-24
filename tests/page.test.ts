@@ -40,5 +40,5 @@ test("every picture is there, in both formats and with its lighter copy", () => 
       if (small) assert.ok(inPublic(`/real/${file}-s.${type}`), `${file}-s.${type} is missing`);
     }
   }
-  for (const file of ["/me/lean.avif", "/me/lean.webp", "/og.jpg", "/icon.svg", me.resume, ...jobs.map((j) => j.logo)]) assert.ok(inPublic(file), `${file} is missing`);
+  for (const file of ["/me/lean.avif", "/me/lean.webp", "/me/lean-tall.avif", "/me/lean-tall.webp", "/og.jpg", "/icon.svg", me.resume, ...jobs.map((j) => j.logo)]) assert.ok(inPublic(file), `${file} is missing`);
 });

@@ -12,6 +12,11 @@ import { LINKS } from "@/components/Nav";
    the empty edges of their outer letters, so the ink itself lines up with the
    text above.
 
+   On upright screens the name takes two lines, and he stands behind it in the
+   taller cut-out (524 x 1200, down to the shins). The hem of his shirt, at y 727,
+   sits on top of the small letters, so the dark letters stand before the light
+   trousers.
+
    It runs while the page is still being read, so nothing moves afterwards. */
 const FIT = `(function(){
 var root=document.documentElement,scene=document.querySelector(".scene");
@@ -27,16 +32,16 @@ set({em1:em+"px",em2:em+"px",top1:top+"px",top2:top+"px",x1:(gut-l*em)+"px",x2:(
 }
 function fit(){
 var W=scene.clientWidth,H=scene.clientHeight;if(!W||!H)return;
-if(matchMedia("(min-width: 1000px) and (min-aspect-ratio: 1/1)").matches){
-/* normal case: his hand rests on the n, which is .515em tall */
+if(matchMedia("(min-aspect-ratio: 1/1)").matches){
+/* his hand rests on the n, which is .515em tall */
 wide(W,H,2.8,1.827,.515,.7,.016,H*.046,Math.max(74,H*.1),2.8);
-}else if(matchMedia("(min-aspect-ratio: 1/1)").matches){
-wide(W,H,4.283,2.685,.734,.734,.016,clamp(16,H*.034,44),Math.max(74,H*.1),4.283);
 }else{
-/* two lines, and he stands behind them, cut off at y 650 */
-var g=clamp(16,W*.045,40),b=W-2*g,e1=b/4.251,e2=b/2.669,line=b*.034,lo=clamp(16,W*.045,34),t2=H-lo-.734*e2,t1=t2-line-.734*e1;
-var hd=clamp(88,H*.135,170),z=Math.min((t1-hd)/632,W*.95/491);
-set({em1:e1+"px",em2:e2+"px",top1:t1+"px",top2:t2+"px",x1:(g-.016*e1)+"px",x2:(g-.016*e2)+"px",k:z,px:(W/2-261*z)+"px",py:(t1-650*z)+"px",hgut:g+"px"});
+/* two lines .84em apart: the tail of the y falls between the a and the n below.
+   The letters are only as large as leaves him room to reach the bottom edge */
+var g=clamp(16,W*.045,40),lo=clamp(16,W*.045,34),hd=clamp(88,H*.135,170);
+var e=Math.min((W-2*g)/2.755,(.4*(H-hd)-lo)/1.371),b2=H-lo,b1=b2-.84*e,xh=b1-.531*e;
+var z=Math.min((xh-hd)/709,W*.96/493),free=W-2*g-493*z;
+set({em1:e+"px",em2:e+"px",top1:(b1-.7*e)+"px",top2:(b2-.7*e)+"px",x1:(g-.016*e)+"px",x2:(W-g-1.827*e)+"px",k:z,px:(free>0?g-16*z+free*.25:W/2-266*z)+"px",py:(xh-727*z)+"px",hgut:g+"px"});
 }}
 fit();var f;addEventListener("resize",function(){cancelAnimationFrame(f);f=requestAnimationFrame(fit)});
 })()`;
@@ -54,7 +59,10 @@ const Word = ({ text, from, name }: { text: string; from: number; name: string }
 
 const Me = () => (
   <picture>
-    <source type="image/avif" srcSet="/me/lean.avif" />
+    <source type="image/avif" media="(min-aspect-ratio: 1/1)" srcSet="/me/lean.avif" />
+    <source type="image/webp" media="(min-aspect-ratio: 1/1)" srcSet="/me/lean.webp" />
+    <source type="image/avif" srcSet="/me/lean-tall.avif" />
+    <source type="image/webp" srcSet="/me/lean-tall.webp" />
     <img
       className="me"
       src="/me/lean.webp"

@@ -350,12 +350,11 @@ h4 {
   top: var(--top1, 82.2vh);
   left: var(--x1, 2.54vw);
   z-index: 1;
-  height: 0.734em;
+  height: 0.7em;
   font-size: var(--em1, 9.76vw);
-  font-weight: 800;
-  line-height: 0.734;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 0.7;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 .word.two {
@@ -368,14 +367,12 @@ h4 {
   display: inline-block;
 }
 /* each letter moves on its own, so the spacing between pairs is set by hand */
-.word.one > span:nth-child(2) {
-  margin-left: 0.023em;
-}
+.word.one > span:nth-child(2),
 .word.one > span:nth-child(4) {
-  margin-left: -0.021em;
+  margin-left: -0.009em;
 }
 .word.one > span:nth-child(5) {
-  margin-left: -0.102em;
+  margin-left: -0.037em;
 }
 .me {
   position: absolute;
@@ -409,7 +406,10 @@ h4 {
   z-index: 3;
   top: 22.4%;
   left: var(--gut);
-  max-width: calc(var(--px, 43vw) + var(--k, 1.07) * 54px - var(--gut) - 18px);
+  --room: calc(var(--px, 43vw) + var(--k, 1.07) * 54px - var(--gut) - 18px);
+  /* the longer line of the sentence is 9.2em wide, and it has to stay one line */
+  --two-lines: calc(var(--room) / 9.4);
+  max-width: var(--room);
 }
 .say-big {
   font-size: clamp(1.5rem, min(3.3vw, 6.8vh), 5.2rem);
@@ -451,27 +451,28 @@ h4 {
   }
 }
 
-/* upright screens: two rows of letters, and he stands behind them */
+/* upright screens: two rows of letters, and he stands behind them. Without
+   JavaScript the values are those of a phone */
 @media not all and (min-aspect-ratio: 1/1) {
   .scene {
     height: max(100svh, 108vw);
     max-height: 1500px;
   }
-  /* he comes up from behind the top edge of the wall */
-  .hero picture {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
-    display: block;
-    height: var(--top1, 78svh);
-    overflow: clip;
-    pointer-events: none;
-  }
   .me {
-    --from: 58vh;
+    z-index: 1;
+    height: 1200px;
+    transform: translate(var(--px, -6px), var(--py, calc(100svh - 49.7vw - 538px))) scale(var(--k, 0.74));
   }
   .word {
     z-index: 2;
+    top: var(--top1, calc(100svh - 55.3vw));
+    left: var(--x1, 4.1vw);
+    font-size: var(--em1, 33vw);
+  }
+  .word.two {
+    top: var(--top2, calc(100svh - 27.6vw));
+    left: var(--x2, 35.2vw);
+    font-size: var(--em2, 33vw);
   }
   .role {
     top: clamp(74px, 11vh, 120px);
@@ -483,7 +484,7 @@ h4 {
     padding: 34px var(--gut) 76px;
   }
   .say-big {
-    font-size: clamp(1.75rem, 8.8vw, 4.2rem);
+    font-size: clamp(1.75rem, 9.7vw, 5rem);
   }
   .say .go {
     margin-top: 28px;
@@ -1619,7 +1620,7 @@ main {
   font-size: 1.2em;
 }
 
-/* ----------------------------------------------------- the PC version */
+/* ----------------------------------------------------- the large letters */
 /* Elegant letters, thick and thin: Melodrama for everything that is read large,
    the plain font for everything that is read small */
 @font-face {
@@ -1628,48 +1629,119 @@ main {
   font-weight: 300 700;
   font-display: block;
 }
-@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
-  h1,
-  h2,
-  h3,
-  .say-big,
-  .curtain-words,
-  .menu nav a,
-  .belt-run span span,
-  .foot-name span {
-    font-family: Melodrama, var(--text);
-    font-weight: 500;
-    letter-spacing: 0;
+h1,
+h2,
+h3,
+.say-big,
+.curtain-words,
+.menu nav a,
+.belt-run span span,
+.foot-name span {
+  font-family: Melodrama, var(--text);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* the smaller the letters, the stronger they have to be */
+.row h3,
+.study-h,
+.kinds h3 {
+  font-weight: 600;
+}
+.rise-word {
+  margin-bottom: -0.34em;
+  padding-bottom: 0.34em;
+}
+.curtain-words {
+  padding-bottom: 0.34em;
+}
+.menu nav a {
+  margin-bottom: -0.17em;
+  padding-bottom: 0.32em;
+}
+.foot h2 {
+  line-height: 1;
+}
+.foot-name {
+  height: min(13.6vw, 28vh);
+}
+.foot-name span {
+  /* room for the dots on the i */
+  padding-top: 0.045em;
+  font-size: 20.4cqw;
+  font-weight: 600;
+  line-height: 0.76;
+  text-transform: none;
+}
+
+/* phones, tablets and small windows: as wide as the longest word allows */
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .curtain-words {
+    font-size: clamp(4.6rem, 22vw, 11rem);
   }
-  .rise-word {
-    margin-bottom: -0.34em;
-    padding-bottom: 0.34em;
+  .menu nav a {
+    font-size: clamp(3rem, min(11.5vh, 17vw), 8rem);
   }
-  .word {
-    height: 0.7em;
-    font-weight: 600;
-    line-height: 0.7;
-    letter-spacing: 0;
-    text-transform: none;
+  h2 {
+    font-size: min(17.6vw, 2.6rem + 7.4vw);
   }
-  .word.one > span:nth-child(2),
-  .word.one > span:nth-child(4) {
-    margin-left: -0.009em;
+  .slide h3 {
+    font-size: min(13.2vw, 1.6rem + 6vw);
+    line-height: 1;
   }
-  .word.one > span:nth-child(5) {
-    margin-left: -0.037em;
+  .more h3 {
+    font-size: min(13.6vw, 1.7rem + 6.4vw);
   }
+  .row h3 {
+    font-size: clamp(1.65rem, 3.4vw, 2.2rem);
+  }
+  .study-h {
+    font-size: clamp(1.8rem, 3.4vw, 2.3rem);
+  }
+  .kinds h3 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+  }
+  .belt-run span span {
+    font-size: clamp(3.8rem, 9vw, 6rem);
+  }
+  .foot h2 {
+    font-size: min(12.6vw, 1.6rem + 6vw);
+  }
+}
+/* wide but small: a phone on its side */
+@media (max-width: 999.98px) and (min-aspect-ratio: 1/1) {
   .say-big {
-    font-size: clamp(2.2rem, min(4.2vw, 8.6vh), 6.8rem);
+    font-size: clamp(1.2rem, min(4.2vw, 8.6vh, var(--two-lines)), 3.4rem);
+    line-height: 1.04;
+  }
+}
+/* both buttons on one line above the name; the narrowest keep the résumé in the menu */
+@media (max-width: 999.98px) and (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .say .go {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .say .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .say .btn:last-child {
+    display: none;
+  }
+}
+
+/* the PC */
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .say-big {
+    font-size: clamp(1.8rem, min(4.2vw, 8.6vh, var(--two-lines)), 6.8rem);
     line-height: 1.02;
   }
   .curtain-words {
-    padding-bottom: 0.34em;
     font-size: clamp(5rem, 13vw, 16rem);
   }
   .menu nav a {
-    padding-bottom: 0.32em;
-    margin-bottom: -0.17em;
     font-size: clamp(3.4rem, 12vh, 8.4rem);
   }
   h2 {
@@ -1682,36 +1754,20 @@ main {
   .more h3 {
     font-size: clamp(3rem, 6vw, 8rem);
   }
-  /* the smaller the letters, the stronger they have to be */
   .row h3 {
     font-size: clamp(2rem, 3vw, 3.9rem);
-    font-weight: 600;
   }
   .study-h {
     font-size: clamp(1.9rem, 2.4vw, 3.1rem);
-    font-weight: 600;
   }
   .kinds h3 {
     font-size: clamp(1.8rem, 2.3vw, 3.1rem);
-    font-weight: 600;
   }
   .belt-run span span {
     font-size: clamp(4rem, 8.6vw, 11rem);
   }
   .foot h2 {
     font-size: clamp(2.8rem, min(7.2vw, 14.6vh), 11.8rem);
-    line-height: 1;
-  }
-  .foot-name {
-    height: min(13.6vw, 28vh);
-  }
-  .foot-name span {
-    /* room for the dots on the i */
-    padding-top: 0.045em;
-    font-size: 20.4cqw;
-    font-weight: 600;
-    line-height: 0.76;
-    text-transform: none;
   }
 }
 
