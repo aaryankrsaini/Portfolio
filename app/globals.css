@@ -1437,8 +1437,9 @@ main {
 }
 .foot-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: min(10px, 2vw);
   margin-top: 22px;
 }
 .foot-links a,
