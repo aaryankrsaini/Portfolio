@@ -39,7 +39,7 @@ export default function Page() {
         }),
       { threshold: 0.2 },
     );
-    document.querySelectorAll("h2, h3, .win, .results, .tools").forEach((e) => once.observe(e));
+    document.querySelectorAll("h2, h3, .win, .degree, .tools").forEach((e) => once.observe(e));
 
     // the round menu button takes over once the links of the opening are gone
     const links = new IntersectionObserver(([e]) => root.classList.toggle("is-past", !e.isIntersecting), { rootMargin: "-45% 0px 99999px 0px" });

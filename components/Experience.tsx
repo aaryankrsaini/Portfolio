@@ -1,5 +1,6 @@
-import { jobs, results } from "@/lib/content";
+import { jobs } from "@/lib/content";
 import Rise from "@/components/Rise";
+import Study from "@/components/Study";
 
 export default function Experience() {
   return (
@@ -32,16 +33,7 @@ export default function Experience() {
           ))}
         </div>
 
-        <h3 className="study-h">Education and awards</h3>
-        <ul className="results">
-          {results.map((r) => (
-            <li key={r.what}>
-              <b>{r.figure}</b>
-              <h4>{r.what}</h4>
-              <p>{r.where}</p>
-            </li>
-          ))}
-        </ul>
+        <Study />
       </div>
     </section>
   );
