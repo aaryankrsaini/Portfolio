@@ -83,9 +83,9 @@ export const projects: Project[] = [
     ],
     built: "JavaScript, Playwright, Manifest V3",
     shots: [
-      { tab: "By role", file: "locator-role", alt: "Locator Picker marking the main heading on Playwright's own website", w: 1700, h: 1063, small: true },
-      { tab: "By text", file: "locator-text", alt: "Locator Picker marking a word on the Saatvik Fincorp website", w: 1700, h: 1063, small: true },
-      { tab: "The panel", file: "locator-panel", alt: "The Locator Picker panel listing the locators it has just captured", w: 760, h: 1004, whole: true },
+      { tab: "The extension", file: "locator-app", alt: "Locator Picker open over the Swag Labs practice shop, listing the six locators it has captured there", w: 1700, h: 1063, small: true },
+      { tab: "Picking", file: "locator-pick", alt: "An Add to cart button marked in blue on the shop, with the message: Captured 6, test id", w: 1700, h: 1063, small: true },
+      { tab: "The panel", file: "locator-panel", alt: "The Locator Picker panel: pick or record, choose the output, and copy the locators", w: 896, h: 1184, whole: true },
     ],
   },
   {
@@ -155,11 +155,10 @@ export const jobs = [
     ],
   },
 ];
-export const degree = { name: "BCA in Artificial Intelligence and Data Science", where: "Poornima University, Jaipur" };
+export const degree = { name: "BCA in Artificial Intelligence and Data Science", where: "Poornima University, Jaipur", score: "8.20" };
 
 /** the figure is set very large, so it stays short */
-export const results = [
-  { figure: "8.20", what: "CGPA out of 10", where: "BCA in AI and Data Science, Poornima University" },
+export const prizes = [
   { figure: "Top 10", what: "Prayogam", where: "Inter-university competition" },
   { figure: "Top 50", what: "Hack2Skill", where: "National-level hackathon" },
   { figure: "50%", what: "Merit scholarship", where: "Poornima University" },

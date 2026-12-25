@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
-import { SITE_URL, degree, me, results } from "@/lib/content";
+import { SITE_URL, degree, me, prizes } from "@/lib/content";
 import "./globals.css";
 
 // for everything that is read small; the large letters are Melodrama, see globals.css. Licence: fonts/OFL.txt
@@ -44,7 +44,7 @@ const person = {
     email: `mailto:${me.email}`,
     url: SITE_URL,
     sameAs: [me.github, me.linkedin],
-    award: results.slice(1).map((r) => `${r.figure}, ${r.what}`),
+    award: prizes.map((p) => `${p.figure}, ${p.what}`),
     hasCredential: degree.name,
   },
 };

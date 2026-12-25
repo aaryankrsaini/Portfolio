@@ -1,8 +1,8 @@
 import { siCss, siGit, siGithub, siGooglechrome, siHtml5, siJavascript, siJira, siK6, siMysql, siPostgresql, siPostman, siPython } from "simple-icons";
 import { also, testing } from "@/lib/content";
 import { Mark } from "@/components/icons";
-import Belt from "@/components/Belt";
 import Rise from "@/components/Rise";
+import Strip from "@/components/Strip";
 
 /* what each tool is for, in the words of the résumé */
 const TOOLS = [
@@ -27,11 +27,9 @@ export default function Skills() {
         <h2 id="skills-h" aria-label="Skills">
           <Rise text="Skills" />
         </h2>
-      </div>
 
-      <Belt words={testing.map((t) => t.name)} />
+        <Strip />
 
-      <div className="wrap">
         <ul className="kinds">
           {testing.map((t) => (
             <li key={t.name}>
