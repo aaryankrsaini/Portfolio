@@ -8,7 +8,7 @@ I am a junior quality engineer in Jaipur. I test web and mobile apps, and build 
 
 ## What is in it
 
-- **An opening that fits every screen.** The letters of my name are sized so that their top edge meets my hand in the photo, from a small phone to a large monitor.
+- **An opening that fits every screen.** The letters of my name are sized so that they fit around me in the photo, from a small phone to a large monitor.
 - **Real projects, one per screen,** with real screenshots as tabs in one browser window.
 - **A live demo of my locator picker.** Press "Try it on this page", point at anything, and get the most reliable Playwright locator for it.
 - **Smooth scrolling.** Nothing is tied to the scroll position; things play once, when they come into view.
