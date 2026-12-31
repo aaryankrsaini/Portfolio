@@ -94,6 +94,32 @@ export default function Page() {
     };
     document.addEventListener("pointermove", move, { passive: true });
 
+    // he stands a little in front of his name: with the mouse, he and the letters
+    // drift apart by a few pixels, and stop again once they have caught up
+    const sway = document.querySelector<HTMLElement>(".sway")!;
+    const words = document.querySelectorAll<HTMLElement>(".word");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let tx = 0, ty = 0, sx = 0, sy = 0, drift = 0;
+    const lean = () => {
+      sx += (tx - sx) * 0.07;
+      sy += (ty - sy) * 0.07;
+      sway.style.translate = `${sx * 6}px ${sy * 3}px`;
+      words.forEach((w) => (w.style.translate = `${sx * -6}px ${sy * -2}px`));
+      drift = Math.abs(tx - sx) + Math.abs(ty - sy) > 0.004 ? requestAnimationFrame(lean) : 0;
+    };
+    const look = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || calm.matches || scrollY > innerHeight * 0.6) return;
+      tx = (e.clientX / innerWidth) * 2 - 1;
+      ty = (e.clientY / innerHeight) * 2 - 1;
+      drift ||= requestAnimationFrame(lean);
+    };
+    const rest = () => {
+      tx = ty = 0;
+      drift ||= requestAnimationFrame(lean);
+    };
+    document.addEventListener("pointermove", look, { passive: true });
+    root.addEventListener("pointerleave", rest);
+
     // get the project pictures ready while the opening is being read, so none
     // has to load or unpack in the middle of a scroll. They wait until the
     // opening itself has loaded, or a slow phone would have to share its line
@@ -115,6 +141,9 @@ export default function Page() {
       document.removeEventListener("click", click);
       document.removeEventListener("focusin", reach);
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointermove", look);
+      root.removeEventListener("pointerleave", rest);
+      cancelAnimationFrame(drift);
       once.disconnect();
       links.disconnect();
       end.disconnect();

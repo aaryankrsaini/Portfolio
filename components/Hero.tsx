@@ -44,29 +44,41 @@ fit();var f;addEventListener("resize",function(){cancelAnimationFrame(f);f=reque
 })()`;
 const INTRO = ["Test", "Break", "Fix", "Build", "Ship"];
 
-const Word = ({ text, from, name }: { text: string; from: number; name: string }) => (
+/* the letters nearest to him come first, so the name grows out of him to both sides */
+const Word = ({ text, name }: { text: string; name: "one" | "two" }) => (
   <span className={`word ${name}`} aria-hidden="true">
     {[...text].map((c, i) => (
-      <span key={i} style={{ "--n": from + i } as CSSProperties}>
+      <span key={i} style={{ "--n": name === "one" ? text.length - 1 - i : i } as CSSProperties}>
         <span>{c}</span>
       </span>
     ))}
   </span>
 );
 
+/* The photo wears the colours of the page: the shirt is the navy of the name, the
+   trousers are a pale stone. In the opening he is first a shape in the ink of
+   the curtain (.shade), until the light comes down over him */
 const Me = () => (
-  <picture>
-    <source type="image/avif" srcSet="/me/stand.avif" />
-    <img
-      className="me"
-      src="/me/stand.webp"
-      alt="Aaryan in a black shirt and beige trousers, smiling, one hand behind his head and the other in his pocket"
-      width={280}
-      height={808}
-      fetchPriority="high"
-    />
-  </picture>
+  <div className="stand">
+    <div className="sway">
+      <picture>
+        <source type="image/avif" srcSet="/me/stand.avif" />
+        <img
+          className="me"
+          src="/me/stand.webp"
+          alt="Aaryan in a navy shirt and light trousers, smiling, one hand behind his head and the other in his pocket"
+          width={280}
+          height={808}
+          fetchPriority="high"
+        />
+      </picture>
+      <span className="shade" aria-hidden="true">
+        <i />
+      </span>
+    </div>
+  </div>
 );
+
 export default function Hero() {
   return (
     <section className="hero" aria-label="Introduction">
@@ -102,8 +114,8 @@ export default function Hero() {
         </header>
 
         <h1 aria-label={me.name}>
-          <Word text="Aaryan" from={0} name="one" />
-          <Word text="Saini" from={6} name="two" />
+          <Word text="Aaryan" name="one" />
+          <Word text="Saini" name="two" />
         </h1>
         <Me />
 

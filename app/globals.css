@@ -374,17 +374,35 @@ h4 {
 .word.one > span:nth-child(5) {
   margin-left: -0.037em;
 }
-.me {
+.stand {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
   width: 280px;
-  max-width: none;
   height: 808px;
   transform: translate(var(--px, 44vw), var(--py, 8vh)) scale(var(--k, 1.82));
   transform-origin: 0 0;
   pointer-events: none;
+}
+.me {
+  width: 280px;
+  max-width: none;
+  height: 808px;
+}
+/* his shape in the ink of the curtain, for the opening only */
+.shade {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("/me/stand.webp") 0 0 / 280px 808px no-repeat;
+  mask: image-set(url("/me/stand.avif") type("image/avif"), url("/me/stand.webp") type("image/webp")) 0 0 / 280px 808px no-repeat;
+}
+.shade i {
+  position: absolute;
+  inset: -420px -160px -60px;
+  background: linear-gradient(transparent, var(--night) 320px);
 }
 .role {
   position: absolute;
@@ -458,7 +476,7 @@ h4 {
     height: max(100svh, 108vw);
     max-height: 1500px;
   }
-  .me {
+  .stand {
     z-index: 1;
     transform: translate(var(--px, calc(50vw - 151px)), var(--py, 17.5svh)) scale(var(--k, 1.07));
   }
@@ -508,17 +526,22 @@ h4 {
   .curtain-words span:last-child {
     animation-name: flick-last;
   }
-  /* the wall goes up letter by letter */
+  /* the curtain goes up and leaves him behind, as a shape in its own ink */
+  .stand {
+    animation: stay 1.5s var(--out) calc(var(--t0) + 0.2s) backwards;
+  }
+  /* his name grows out of him to both sides */
   .word > span {
-    animation: brick 1.1s var(--out) calc(var(--t0) + 0.24s + var(--n) * 0.05s) backwards;
+    animation: brick 1.15s var(--out) calc(var(--t0) + 0.4s + var(--n) * 0.07s) backwards;
   }
-  /* he steps in, and the two letters beside him give a little */
-  .me {
-    animation: step-in 1.15s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--t0) + 0.72s) backwards;
+  /* then the light comes down over him, from the side the sun was on */
+  .shade {
+    display: block;
+    animation: gone 0s calc(var(--t0) + 2.3s) forwards;
   }
-  .word.one > span:last-child > span,
-  .word.two > span:first-child > span {
-    animation: give 0.6s ease-out calc(var(--t0) + 1.2s);
+  .shade i {
+    transform: rotate(14deg);
+    animation: light 1.35s cubic-bezier(0.45, 0.05, 0.3, 1) calc(var(--t0) + 0.9s) both;
   }
   .bar {
     animation: arrive 0.8s var(--out) calc(var(--t0) + 0.95s) backwards;
@@ -538,6 +561,12 @@ h4 {
     transition: transform 0.7s var(--out);
   }
   @media (hover: hover) {
+    /* he and the letters drift with the mouse (Page.tsx). Without a layer of
+       their own they were drawn again on every step: 1 frame in 6 was late */
+    .sway,
+    .word {
+      will-change: translate;
+    }
     .word > span:hover > span {
       transform: translateY(-0.035em);
       transition-duration: 0.2s;
@@ -554,14 +583,22 @@ h4 {
     transform: translateY(36vh);
   }
 }
-@keyframes step-in {
+@keyframes stay {
   from {
-    translate: 0 var(--from, 104vh);
+    translate: 0 9vh;
   }
 }
-@keyframes give {
-  35% {
-    transform: translateY(0.022em);
+@keyframes light {
+  from {
+    transform: rotate(14deg) translateY(0);
+  }
+  to {
+    transform: rotate(14deg) translateY(1300px);
+  }
+}
+@keyframes gone {
+  to {
+    visibility: hidden;
   }
 }
 @keyframes arrive {
